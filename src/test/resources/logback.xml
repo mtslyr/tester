@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- Аппендер для консоли -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %highlight(%-5level) %logger{36} - %highlight%msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Фреймворк - INFO уровень -->
+    <logger name="manzherok.at" level="INFO"/>
+
+    <!-- Selenide - только WARN и ERROR -->
+    <logger name="com.codeborne.selenide" level="WARN"/>
+
+    <!-- Selenium - только WARN и ERROR -->
+    <logger name="org.openqa.selenium" level="WARN"/>
+    <logger name="org.seleniumhq.selenium" level="WARN"/>
+
+    <!-- RestAssured - только WARN и ERROR -->
+    <logger name="io.restassured" level="WARN"/>
+
+    <!-- BrowserUp Proxy - только WARN и ERROR -->
+    <logger name="com.github.valfirst" level="WARN"/>
+    <logger name="browserup" level="WARN"/>
+
+    <!-- WebDriver - только WARN и ERROR -->
+    <logger name="org.openqa.selenium.devtools" level="WARN"/>
+
+    <!-- AspectJ - только WARN и ERROR -->
+    <logger name="org.aspectj" level="WARN"/>
+
+    <!-- Allure - только WARN и ERROR -->
+    <logger name="io.qameta.allure" level="WARN"/>
+
+    <!-- Logback internal - ERROR только -->
+    <logger name="ch.qos.logback" level="ERROR"/>
+
+    <logger name="org.apache.kafka" level="WARN"/>
+
+    <!-- Корневой логгер - WARN (будет ловить все остальное) -->
+    <root level="INFO">
+        <appender-ref ref="STDOUT" />
+    </root>
+</configuration>
